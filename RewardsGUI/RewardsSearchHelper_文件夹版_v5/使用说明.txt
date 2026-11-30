@@ -1,0 +1,52 @@
+= Microsoft Rewards 搜索助手 v1.0.0 =
+
+【怎么用】
+1. 双击 RewardsSearchHelperV5.exe 打开界面。
+2. 左侧改参数，右侧勾选要跑的 Edge 账号（默认全选）。
+3. 点「▶ 一键开始」。
+
+开始后会自动弹出一个黑色命令行窗口，显示每个关键词的进度 —— 这就是
+真正去驱动 Edge 的进程。别关它，关掉就等于停止。
+
+【关键说明：为什么会有命令行窗口】
+GUI 用 --windowed 打包，本身没有控制台。Edge 只有在「有控制台的父亲进程」
+里被启动时才会正常弹出窗口，所以 GUI 交给命令行版 launcher.exe 去执行，
+效果和你在 cmd 里手敲 py auto.py 完全一样。这是 v5 最重要的变化。
+
+如果不想看到黑窗口，把「显示命令行窗口」的勾去掉（Edge 仍能正常打开）。
+
+【文件夹里有什么】
+  RewardsSearchHelperV5.exe   界面主程序（双击它）
+  launcher\launcher.exe       命令行版（不要删、不要单独移动）
+  config.json                 配置（界面里改参数会自动保存）
+  logs\                       每次运行的日志
+  rewards_gui.py / rewards_cli.py / launcher.py   源码，方便查看或修改
+
+整个文件夹要一起复制，不能只拿 exe。
+
+【停止 / 关闭】
+  - 点界面上的「■ 停止」：立即结束命令行版和本次已经发出的请求。
+  - 直接关闭黑色命令行窗口：等同于停止。
+  - 界面右上角关闭时如果还在运行，会提示你确认。
+
+【单独使用命令行版】
+双击 launcher\launcher.exe 会打开菜单：
+  [1] 按 config.json 执行（跑勾选的账号）
+  [2] 只列出账号和邮箱
+  [3] 执行全部账号
+  [4] 快速测试：只跑 Default，2 次随机，间隔 3 秒
+  [5] 自定义参数（手工输入）
+  [0] 退出
+也可以直接在 cmd 里跑：
+  cd /d "此文件夹"
+  python rewards_cli.py --list
+  python rewards_cli.py --profiles Default --count 5 --interval 8 15
+  python rewards_cli.py --all --parallel 2
+参数说明：--list 列账号 / --count N 随机搜索次数 / --interval MIN MAX
+          --parallel [N] 并行 / --no-priority 不扫优先关键词 / --log FILE 写日志
+
+【常见问题】
+  - 双击没反应 / 报错：本文件夹里别只复制 exe，_internal 必须一起在。
+  - 弹「Windows 已保护你的电脑」：程序没有数字签名，点「更多信息 → 仍要运行」。
+  - 提示 Edge 以管理员权限运行：先全部关掉 Edge 再开始，或者用管理员身份运行本程序。
+  - 想确认 Edge 到底开没开：看黑色命令行窗口里每个「第 N/M 次搜索」是否在跳动。

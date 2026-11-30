@@ -1,0 +1,47 @@
+{
+  "edge_path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "user_data_dir": "C:\\Users\\mutou\\AppData\\Local\\Microsoft\\Edge\\User Data",
+  "priority_keywords": [
+    "附近的演唱会",
+    "互联网套餐",
+    "租车",
+    "机场停车位",
+    "度假村",
+    "支票账户",
+    "邮轮优惠和目的地",
+    "二手车优惠信息",
+    "优惠券代码和折扣",
+    "流媒体平台",
+    "tools tipsand deals on home upgrades",
+    "鲜花配送",
+    "附近的餐厅",
+    "video games",
+    "plan your future",
+    "保险计划",
+    "个人贷款",
+    "优惠购物清单商品",
+    "手机套餐",
+    "航班优惠"
+  ],
+  "keywords": [
+    "Python 教程",
+    "STM32 开发",
+    "嵌入式 系统",
+    "Linux 命令",
+    "自动化 测试",
+    "RTOS 介绍",
+    "C语言 指针",
+    "ARM Cortex M"
+  ],
+  "search_count": 2,
+  "scan_priority_once": true,
+  "priority_rounds": 1,
+  "interval_min": 8,
+  "interval_max": 15,
+  "parallel": false,
+  "parallel_workers": 2,
+  "selected_profiles": [
+    "Profile 1"
+  ],
+  "use_new_tab": true
+}
